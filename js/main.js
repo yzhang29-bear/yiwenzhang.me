@@ -148,4 +148,21 @@
     if (fold) fold.addEventListener("toggle", function () { if (fold.open) { window.requestAnimationFrame(update); } });
     update();
   });
+
+  /* 6. Subpages (About / Contact / Resume) open in a new window,
+     not a new tab. Links keep target="_blank" as a no-JS fallback;
+     modified clicks (cmd/ctrl/shift) keep the browser default. */
+  document.querySelectorAll("a[data-new-window]").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var w = Math.min(1280, window.screen.availWidth - 80);
+      var h = Math.min(880, window.screen.availHeight - 80);
+      var left = Math.max(0, Math.round((window.screen.availWidth - w) / 2));
+      var top = Math.max(0, Math.round((window.screen.availHeight - h) / 2));
+      var features = "width=" + w + ",height=" + h + ",left=" + left + ",top=" + top +
+        ",menubar=no,toolbar=no,location=yes,status=no,scrollbars=yes,resizable=yes";
+      var win = window.open(link.href, "_blank", features);
+      if (win) { e.preventDefault(); win.focus(); }
+    });
+  });
 })();
