@@ -704,7 +704,8 @@ body.page-home::before {
   gap: var(--space-8);
 }
 
-.showcase + .showcase { margin-top: var(--space-9); }
+/* divider between projects, so each image/text pair reads as one group */
+.showcase + .showcase { margin-top: var(--space-8); padding-top: var(--space-8); border-top: var(--stroke-soft); }
 
 .showcase--flip .device { order: 2; }
 
@@ -971,8 +972,8 @@ a.zoom { display: block; cursor: zoom-in; }
 .stage-media img { outline: 1px solid color-mix(in srgb, var(--ink) 7%, transparent); outline-offset: -1px; }
 
 /* ---------- Case study booklet: pages you turn sideways ---------- */
-.deck { margin-top: var(--space-7); }
-.deck-track { display: flex; align-items: flex-start; gap: var(--space-5); overflow-x: auto; scroll-snap-type: x mandatory; list-style: none; margin: 0; padding: 0 0 var(--space-3); overscroll-behavior-x: contain; scrollbar-width: none; transition: height .35s ease; }
+.deck { margin-top: var(--space-7); position: relative; }
+.deck-track { display: flex; align-items: flex-start; gap: var(--space-5); overflow-x: auto; scroll-snap-type: x mandatory; list-style: none; margin: 0; padding: 0 0 var(--space-3); overscroll-behavior-x: contain; scrollbar-width: none; }
 .deck-track::-webkit-scrollbar { display: none; }
 .deck-slide { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; opacity: .35; transform: scale(.97); transition: opacity .45s ease, transform .45s ease; display: grid; gap: var(--space-4); padding: var(--space-5); background: var(--surface); border: var(--stroke-soft); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
 .deck-slide.is-active { opacity: 1; transform: none; }
@@ -986,7 +987,14 @@ a.zoom { display: block; cursor: zoom-in; }
 .deck-slide--end { background: var(--surface-tint); min-height: 18rem; align-content: center; }
 .deck-slide--end .deck-text { max-width: 40rem; row-gap: var(--space-3); }
 .deck-slide--end .case-cta { margin-top: var(--space-2); }
-.deck-bar { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-2); }
+/* arrows overlay the page edges, counter sits at the bottom centre:
+   always findable, never pushed away by the track height */
+.deck-bar { position: absolute; inset: 0; margin: 0; pointer-events: none; z-index: 3; }
+.deck-bar .deck-btn { position: absolute; top: 50%; transform: translateY(-50%); pointer-events: auto; }
+.deck-bar .deck-btn[data-dir="-1"] { left: var(--space-3); }
+.deck-bar .deck-btn[data-dir="1"] { right: var(--space-3); }
+.deck-bar .deck-btn:hover:not(:disabled) { transform: translateY(calc(-50% - 1px)); }
+.deck-bar .deck-count { position: absolute; left: 50%; bottom: var(--space-3); transform: translateX(-50%); padding: 2px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .75); background: linear-gradient(160deg, rgba(255, 255, 255, .62), rgba(238, 235, 226, .34)); -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6); }
 /* glass arrows, like the hero card */
 .deck-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .75); background: linear-gradient(160deg, rgba(255, 255, 255, .62), rgba(238, 235, 226, .34)); -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .95), inset 0 -2px 4px rgba(105, 115, 135, .16), 0 6px 16px rgba(93, 110, 140, .18); color: var(--text); font-size: 20px; line-height: 1; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
 .deck-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .95), inset 0 -2px 4px rgba(105, 115, 135, .16), 0 10px 22px rgba(93, 110, 140, .26); }

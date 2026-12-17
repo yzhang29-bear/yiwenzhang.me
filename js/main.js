@@ -85,6 +85,14 @@
     dlg.innerHTML = '<img alt=""><button type="button" aria-label="Close">&times;</button>';
     document.body.appendChild(dlg);
     var bigImg = dlg.querySelector("img");
+    /* on phones the image opens larger than the screen and pannable;
+       start from its centre, not its top-left corner */
+    function centreLightbox() {
+      if (bigImg.offsetWidth <= dlg.clientWidth) { bigImg.style.marginTop = ""; return; }
+      bigImg.style.marginTop = Math.max(56, (dlg.clientHeight - bigImg.offsetHeight) / 2) + "px";
+      dlg.scrollLeft = Math.max(0, (bigImg.offsetWidth - dlg.clientWidth) / 2);
+      dlg.scrollTop = Math.max(0, (bigImg.offsetHeight + 112 - dlg.clientHeight) / 2);
+    }
     zoomLinks.forEach(function (a) {
       a.addEventListener("click", function (e) {
         e.preventDefault();
@@ -92,6 +100,8 @@
         bigImg.src = a.getAttribute("href");
         bigImg.alt = thumb ? thumb.alt : "";
         dlg.showModal();
+        if (bigImg.complete) { window.requestAnimationFrame(centreLightbox); }
+        else { bigImg.addEventListener("load", centreLightbox, { once: true }); }
       });
     });
     dlg.addEventListener("click", function () { dlg.close(); });
@@ -112,9 +122,11 @@
       });
       return best;
     }
-    /* keep the track exactly as tall as the page on show, so the arrows sit right under it */
+    var pending = null, pendingTimer = null;
+    /* keep the track exactly as tall as the page on show (or the page
+       being turned to), so no empty gap opens under the card */
     function fit() {
-      var i = current();
+      var i = pending !== null ? pending : current();
       var pad = parseFloat(window.getComputedStyle(track).paddingBottom) || 0;
       track.style.height = (slides[i].offsetHeight + pad) + "px";
     }
@@ -128,16 +140,17 @@
       prev.disabled = track.scrollLeft <= 2;
       next.disabled = atEnd;
     }
-    var pending = null, pendingTimer = null;
-    var pending = null, pendingTimer = null;
     function go(dir) {
       var base = pending !== null ? pending : current();
       var i = Math.max(0, Math.min(slides.length - 1, base + dir));
       pending = i;
+      fit();
       window.clearTimeout(pendingTimer);
-      pendingTimer = window.setTimeout(function () { pending = null; }, 700);
-      var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: calm ? "auto" : "smooth" });
+      pendingTimer = window.setTimeout(function () { pending = null; update(); }, 300);
+      /* instant turn: smooth scrolling + snap + height fitting fight each
+         other on rapid clicks and can snap back to the wrong page */
+      track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: "instant" });
+      update();
     }
     prev.addEventListener("click", function () { go(-1); });
     next.addEventListener("click", function () { go(1); });
