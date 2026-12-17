@@ -1008,9 +1008,11 @@ a.zoom { display: block; cursor: zoom-in; }
   .deck-no { font-size: var(--text-xl); }
   .deck-text h4 { font-size: 1.0625rem; }
   .deck-text p { font-size: var(--text-sm); line-height: 1.4; }
-  /* tapping a page opens it large and pannable, so the small type in the figures can be read */
-  .lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; overflow: auto; background: rgba(43, 44, 36, .9); -webkit-overflow-scrolling: touch; }
-  .lightbox img { max-width: none; max-height: none; width: 230vw; border-radius: 0; box-shadow: none; margin: 56px 0; }
+  /* tapping a page opens the whole figure, fitted to the screen and
+     centred both ways; pinch to read the small type */
+  .lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; overflow: hidden; background: rgba(43, 44, 36, .9); display: flex; align-items: center; justify-content: center; }
+  .lightbox:not([open]) { display: none; }
+  .lightbox img { max-width: 100vw; max-height: 100dvh; width: auto; height: auto; border-radius: 0; box-shadow: none; margin: 0; }
   .lightbox button { position: fixed; top: 12px; right: 12px; }
 }
 @media (prefers-reduced-motion: no-preference) { .deck-track { scroll-behavior: smooth; } }
