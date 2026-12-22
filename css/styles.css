@@ -927,9 +927,9 @@ a.zoom { display: block; cursor: zoom-in; }
 @media (max-width: 900px) { .life-grid { grid-template-columns: 1fr 1fr; } .life-grid > figure:first-child { grid-column: 1 / -1; } .life-grid.life-grid--work { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .life-grid { grid-template-columns: 1fr; } }
 .life-grid > figure:first-child > a > img, .life-grid > figure:first-child > img { aspect-ratio: 9 / 8; }
-.life-grid--work > figure:first-child > a > img { aspect-ratio: 3 / 4; }
+.life-grid--work > figure:first-child > img { aspect-ratio: 3 / 4; }
 .life-grid > figure:last-child > img[src*="kayak"] { object-position: 50% 12%; }
-@media (max-width: 900px) { .life-grid > figure:first-child > a > img, .life-grid > figure:first-child > img { aspect-ratio: 4 / 3; } .life-grid--work > figure:first-child > a > img { aspect-ratio: 3 / 4; } }
+@media (max-width: 900px) { .life-grid > figure:first-child > a > img, .life-grid > figure:first-child > img { aspect-ratio: 4 / 3; } .life-grid--work > figure:first-child > img { aspect-ratio: 3 / 4; } }
 
 
 /* ---------- About theme: warm blush / sage / sand bands (data-theme="about") ---------- */
